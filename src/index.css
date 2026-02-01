@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Raleway", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  /* Refined wellness color palette */
+  --color-primary: #0D9488;
+  --color-primary-hover: #0F766E;
+  --color-primary-glow: rgba(13, 148, 136, 0.15);
+  --color-secondary: #14B8A6;
+  --color-accent: #F97316;
+  --color-accent-hover: #EA580C;
+
+  /* Background layers for depth */
+  --color-background: #F0FDFA;
+  --color-background-elevated: #E6FAF7;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F9FAFB;
+  --color-surface-elevated: #FFFFFF;
+
+  /* Text hierarchy */
+  --color-text: #134E4A;
+  --color-text-secondary: #365654;
+  --color-text-muted: #5F7A77;
+
+  /* Borders and dividers */
+  --color-border: #D1E8E4;
+  --color-border-muted: #E6F2EF;
+
+  /* Semantic colors */
+  --color-success: #10B981;
+  --color-success-bg: #D1FAE5;
+  --color-success-glow: rgba(16, 185, 129, 0.12);
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FEF3C7;
+  --color-skip: #94A3B8;
+  --color-skip-bg: #F1F5F9;
+
+  /* Plant growth colors */
+  --color-plant-seedling: #22C55E;
+  --color-plant-sprout: #4ADE80;
+  --color-plant-tree: #16A34A;
+  --color-plant-flower-1: #F472B6;
+  --color-plant-flower-2: #FACC15;
+  --color-plant-flower-3: #A78BFA;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 8px rgba(13, 148, 136, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 4px 16px rgba(13, 148, 136, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 8px 32px rgba(13, 148, 136, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 24px rgba(13, 148, 136, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-background) 0%, var(--color-background-elevated) 100%);
+  background-attachment: fixed;
+}
+
+/* Smooth scroll container */
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-border-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link for screen readers */
+.skip-to-main {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+/* Ensure minimum touch target size (44x44px) for accessibility */
+button,
+a,
+input[type="checkbox"],
+input[type="radio"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Exception for buttons/links that already have proper sizing */
+button.has-proper-size,
+a.has-proper-size {
+  min-width: auto;
+  min-height: auto;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Glass effect utilities */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Card hover lift */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Skeleton animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 0%,
+    var(--color-border-muted) 50%,
+    var(--color-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+/* Plant glow animation */
+@keyframes plant-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.5));
+  }
+}
+
+.plant-glow {
+  animation: plant-glow 3s ease-in-out infinite;
+}
+
+/* Celebration particles */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+.particle {
+  animation: float-up 1.5s ease-out forwards;
+}

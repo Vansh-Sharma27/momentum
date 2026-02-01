@@ -15,28 +15,6 @@ import { DeleteHabitModal } from '../components/DeleteHabitModal'
 import { Celebration } from '../components/Celebration'
 import { WeekView } from '../components/WeekView'
 
-// Demo data with streaks for plant visualization
-const DEMO_HABITS: HabitWithStatus[] = [
-  { id: '1', name: 'Morning meditation', icon: '🧠', category: 'mind', base_sp: 15, difficulty: 2, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 14 },
-  { id: '2', name: '30 min exercise', icon: '💪', category: 'health', base_sp: 25, difficulty: 3, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 7 },
-  { id: '3', name: 'Read 20 pages', icon: '📚', category: 'mind', base_sp: 20, difficulty: 2, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 3 },
-  { id: '4', name: 'Drink 8 glasses water', icon: '💧', category: 'health', base_sp: 10, difficulty: 1, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 21 },
-  { id: '5', name: 'Work on side project', icon: '🎨', category: 'creative', base_sp: 30, difficulty: 3, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 1 },
-  { id: '6', name: 'Connect with a friend', icon: '👥', category: 'social', base_sp: 15, difficulty: 2, flow_id: null, is_active: 1, created_at: '', completed_today: false, today_status: null, current_streak: 0 },
-]
-
-const DEMO_STATS = {
-  level: 12,
-  total_sp: 2847,
-  sp_to_next_level: 153,
-  level_progress: 0.65,
-  momentum: 142,
-  current_chain: 7,
-  longest_chain: 21,
-  today_completions: 0,
-  today_total: 6,
-}
-
 function getWeekDates() {
   const today = new Date()
   const dayOfWeek = today.getDay()
